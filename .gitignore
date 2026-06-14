@@ -1,0 +1,37 @@
+# ── Ambiente Virtual ──────────────────────────────────────────────────────────
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ── Dados e Resultados Gerados ────────────────────────────────────────────────
+# Os CSVs de saída das simulações não são versionados (>1 GB no total).
+# Disponíveis via link na seção de dados do README.
+output_v2/
+output/
+catboost_info/
+
+# ── Logs de Execução ──────────────────────────────────────────────────────────
+simulation_batch_log*.txt
+simulation_gpu_log.txt
+simulation_parallel_log.txt
+
+# ── Arquivos Temporários e de Sistema ─────────────────────────────────────────
+*.log
+.tmp
+.DS_Store
+.ipynb_checkpoints/
+*.xlsx
+*.parquet
+
+# ── Claude Code (configuração interna) ───────────────────────────────────────
+.claude/
+
+# ── Scripts Experimentais (não fazem parte do pipeline principal) ─────────────
+analyze_partial_v2.py
+boost_eth_when_btc_done.py
+run_blocksim.bat
+run_blocksim_gpu.py
+run_blocksim_multi.py
+run_blocksim_batch.py
