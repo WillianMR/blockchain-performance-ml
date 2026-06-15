@@ -27,7 +27,6 @@
       --blue-light: #eff6ff;
       --text:       #111827;
       --muted:      #6b7280;
-      --light:      #9ca3af;
       --bg:         #f9fafb;
       --card:       #ffffff;
       --border:     #e5e7eb;
@@ -36,217 +35,160 @@
     }
 
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-      font-size: 16px;
-    }
+    body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.75; font-size:16px; }
 
     /* ── Typography ─────────────────────────────────── */
-    h1 { font-size: 2.125rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-    h2 { font-size: 1.4rem;   font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: .75rem; }
-    h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: .375rem; }
-    p  { margin-bottom: 1rem; }
-    a  { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code, pre { font-family: 'JetBrains Mono', monospace; font-size: .875rem; }
+    h1 { font-size:2.125rem; font-weight:700; line-height:1.2; letter-spacing:-.02em; }
+    h2 { font-size:1.4rem;   font-weight:700; line-height:1.3; letter-spacing:-.01em; margin-bottom:.75rem; }
+    h3 { font-size:1.0625rem; font-weight:600; margin-bottom:.375rem; }
+    p  { margin-bottom:1rem; }
+    a  { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    code, pre { font-family:'JetBrains Mono',monospace; font-size:.875rem; }
 
     /* ── Layout ─────────────────────────────────────── */
-    .wrap  { max-width: 860px;  margin: 0 auto; padding: 0 1.5rem; }
-    .wide  { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .wrap { max-width:860px;  margin:0 auto; padding:0 1.5rem; }
+    .wide { max-width:1080px; margin:0 auto; padding:0 1.5rem; }
 
-    /* ── Top nav ─────────────────────────────────────── */
-    .topnav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topnav .inner {
-      max-width: 1080px; margin: 0 auto; padding: .7rem 1.5rem;
-      display: flex; align-items: center; gap: 2rem; overflow-x: auto;
-    }
-    .topnav .brand { font-weight: 700; font-size: .875rem; color: var(--text); white-space: nowrap; }
-    .topnav a { font-size: .8rem; color: var(--muted); white-space: nowrap; }
-    .topnav a:hover { color: var(--blue); text-decoration: none; }
-    .topnav .sep { color: var(--border); }
+    /* ── Nav ─────────────────────────────────────────── */
+    .topnav { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+    .topnav .inner { max-width:1080px; margin:0 auto; padding:.7rem 1.5rem; display:flex; align-items:center; gap:2rem; overflow-x:auto; }
+    .topnav .brand { font-weight:700; font-size:.875rem; color:var(--text); white-space:nowrap; }
+    .topnav a { font-size:.8rem; color:var(--muted); white-space:nowrap; }
+    .topnav a:hover { color:var(--blue); text-decoration:none; }
+    .topnav .sep { color:var(--border); }
 
     /* ── Hero ───────────────────────────────────────── */
-    .hero {
-      background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 60%, #0c1a3a 100%);
-      color: #fff;
-      padding: 4.5rem 0 3.5rem;
-    }
-    .hero .eyebrow {
-      font-size: .7rem; font-weight: 600; letter-spacing: .12em;
-      text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: .9rem;
-    }
-    .hero h1 { color: #fff; max-width: 700px; margin-bottom: .875rem; }
-    .hero .subtitle {
-      color: rgba(255,255,255,.65); font-size: 1rem; max-width: 620px;
-      line-height: 1.65; margin-bottom: 1.25rem;
-    }
-    .hero .authors { color: rgba(255,255,255,.45); font-size: .875rem; margin-bottom: 2rem; }
-
-    .stats {
-      display: flex; flex-wrap: wrap; gap: .875rem; margin-top: 2rem;
-    }
-    .stat {
-      background: rgba(255,255,255,.07);
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: var(--r); padding: .875rem 1.375rem;
-    }
-    .stat .val { font-size: 1.625rem; font-weight: 700; color: #fff; line-height: 1; }
-    .stat .lbl { font-size: .7rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .06em; margin-top: .2rem; }
-
-    .hero-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 2rem; }
-    .htag {
-      padding: .2rem .6rem; border-radius: 4px; font-size: .72rem;
-      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
-      color: rgba(255,255,255,.45);
-    }
+    .hero { background:linear-gradient(145deg,#0f172a 0%,#1e1b4b 60%,#0c1a3a 100%); color:#fff; padding:4.5rem 0 3.5rem; }
+    .hero .eyebrow { font-size:.7rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:.9rem; }
+    .hero h1 { color:#fff; max-width:700px; margin-bottom:.875rem; }
+    .hero .subtitle { color:rgba(255,255,255,.65); font-size:1rem; max-width:620px; line-height:1.65; margin-bottom:1.25rem; }
+    .hero .authors { color:rgba(255,255,255,.45); font-size:.875rem; margin-bottom:2rem; }
+    .stats { display:flex; flex-wrap:wrap; gap:.875rem; margin-top:2rem; }
+    .stat { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:var(--r); padding:.875rem 1.375rem; }
+    .stat .val { font-size:1.625rem; font-weight:700; color:#fff; line-height:1; }
+    .stat .lbl { font-size:.7rem; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:.06em; margin-top:.2rem; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:2rem; }
+    .htag { padding:.2rem .6rem; border-radius:4px; font-size:.72rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.45); }
 
     /* ── Sections ───────────────────────────────────── */
-    section { padding: 3.5rem 0; }
-    section + section { border-top: 1px solid var(--border); }
-    .sec-label {
-      font-size: .65rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--blue); margin-bottom: .4rem;
-    }
+    section { padding:3.5rem 0; }
+    section + section { border-top:1px solid var(--border); }
+    .sec-label { font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); margin-bottom:.4rem; }
 
     /* ── Cards ──────────────────────────────────────── */
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 1.375rem; }
-    .card.btc { border-top: 3px solid var(--btc); }
-    .card.eth { border-top: 3px solid var(--eth); }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.125rem; margin: 1.5rem 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:1.375rem; }
+    .card.btc { border-top:3px solid var(--btc); }
+    .card.eth { border-top:3px solid var(--eth); }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.125rem; margin:1.5rem 0; }
 
     /* ── Pills ──────────────────────────────────────── */
-    .pill {
-      display: inline-flex; align-items: center; gap: .3rem;
-      padding: .2rem .65rem; border-radius: 99px; font-size: .78rem; font-weight: 600;
-    }
-    .pill.btc { background: var(--btc-light); color: var(--btc-dark); }
-    .pill.eth { background: var(--eth-light); color: var(--eth-dark); }
-    .pill.blue { background: var(--blue-light); color: var(--blue); }
-    .pill.gray { background: #f1f5f9; color: #475569; }
+    .pill { display:inline-flex; align-items:center; gap:.3rem; padding:.2rem .65rem; border-radius:99px; font-size:.78rem; font-weight:600; }
+    .pill.btc  { background:var(--btc-light); color:var(--btc-dark); }
+    .pill.eth  { background:var(--eth-light); color:var(--eth-dark); }
+    .pill.blue { background:var(--blue-light); color:var(--blue); }
+    .pill.gray { background:#f1f5f9; color:#475569; }
 
     /* ── Param table ────────────────────────────────── */
-    .ptable { width: 100%; border-collapse: collapse; font-size: .85rem; margin: .875rem 0; }
-    .ptable th, .ptable td { padding: .55rem .8rem; text-align: left; border-bottom: 1px solid var(--border); }
-    .ptable th { font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--bg); }
-    .ptable tr:last-child td { border-bottom: none; }
+    .ptable { width:100%; border-collapse:collapse; font-size:.85rem; margin:.875rem 0; }
+    .ptable th, .ptable td { padding:.55rem .8rem; text-align:left; border-bottom:1px solid var(--border); }
+    .ptable th { font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); background:var(--bg); }
+    .ptable tr:last-child td { border-bottom:none; }
 
     /* ── Code blocks ────────────────────────────────── */
-    .codeblock { background: var(--code-bg); border-radius: var(--r); overflow: hidden; margin: 1.375rem 0; }
-    .code-hdr {
-      display: flex; align-items: center; padding: .65rem 1rem;
-      background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.06);
-      font-size: .78rem; color: rgba(255,255,255,.35);
-    }
-    .codeblock pre { padding: 1.1rem 1.25rem; overflow-x: auto; color: #cdd6f4; line-height: 1.7; }
-    .ln-rm { color: #f87171; background: rgba(248,113,113,.1); display: block; }
-    .ln-add { color: #4ade80; background: rgba(74,222,128,.1); display: block; }
-    .ln-cmt { color: #6c7086; display: block; }
+    .codeblock { background:var(--code-bg); border-radius:var(--r); overflow:hidden; margin:1.375rem 0; }
+    .code-hdr { display:flex; align-items:center; padding:.65rem 1rem; background:rgba(255,255,255,.04); border-bottom:1px solid rgba(255,255,255,.06); font-size:.78rem; color:rgba(255,255,255,.35); }
+    .codeblock pre { padding:1.1rem 1.25rem; overflow-x:auto; color:#cdd6f4; line-height:1.7; }
+    .ln-rm  { color:#f87171; background:rgba(248,113,113,.1); display:block; }
+    .ln-add { color:#4ade80; background:rgba(74,222,128,.1); display:block; }
+    .ln-cmt { color:#6c7086; display:block; }
 
     /* ── Callouts ───────────────────────────────────── */
-    .callout {
-      border-left: 4px solid var(--blue);
-      background: var(--blue-light);
-      border-radius: 0 var(--r) var(--r) 0;
-      padding: .875rem 1.125rem;
-      margin: 1.5rem 0;
-      font-size: .9375rem;
-    }
-    .callout.warn  { border-color: var(--btc);  background: var(--btc-light); }
-    .callout.ok    { border-color: #059669; background: #ecfdf5; }
-    .callout strong { display: block; margin-bottom: .2rem; }
+    .callout { border-left:4px solid var(--blue); background:var(--blue-light); border-radius:0 var(--r) var(--r) 0; padding:.875rem 1.125rem; margin:1.5rem 0; font-size:.9375rem; }
+    .callout.warn { border-color:var(--btc); background:var(--btc-light); }
+    .callout.ok   { border-color:#059669; background:#ecfdf5; }
+    .callout strong { display:block; margin-bottom:.2rem; }
 
     /* ── Chart wrapper ──────────────────────────────── */
-    .chart-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--r); overflow: hidden; margin: 2rem 0;
-    }
-    .chart-head { padding: 1.25rem 1.5rem 0; }
-    .chart-head h3 { margin-bottom: .25rem; }
-    .chart-cap { font-size: .8rem; color: var(--muted); margin: 0; padding-bottom: .5rem; }
-    .chart-body { padding: 0 .5rem .75rem; }
+    .chart-box { background:var(--card); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; margin:2rem 0; }
+    .chart-head { padding:1.25rem 1.5rem 0; }
+    .chart-head h3 { margin-bottom:.25rem; }
+    .chart-cap { font-size:.8rem; color:var(--muted); margin:0; padding-bottom:.25rem; }
+    .chart-body { padding:0 .5rem .75rem; }
 
-    /* metric pill buttons */
-    .metric-pills { display: flex; flex-wrap: wrap; gap: .4rem; padding: .75rem 1.5rem; }
-    .mpill {
-      padding: .3rem .8rem; border-radius: 99px; font-size: .78rem; font-weight: 500;
-      border: 1px solid var(--border); background: transparent; cursor: pointer;
-      font-family: inherit; transition: all .15s;
+    /* chart type selector */
+    .ctype-row { display:flex; flex-wrap:wrap; gap:.4rem; padding:.875rem 1.5rem; border-bottom:1px solid var(--border); }
+    .ctype-pill {
+      padding:.3rem .85rem; border-radius:99px; font-size:.78rem; font-weight:500;
+      border:1px solid var(--border); background:transparent; cursor:pointer;
+      font-family:inherit; transition:all .15s; color:var(--muted);
     }
-    .mpill:hover { background: var(--bg); }
-    .mpill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .ctype-pill:hover { background:var(--bg); color:var(--text); }
+    .ctype-pill.active { background:var(--text); border-color:var(--text); color:#fff; }
 
     /* protocol tabs */
-    .proto-tabs { display: flex; gap: .5rem; padding: .75rem 1.5rem 0; }
-    .ptab {
-      padding: .35rem .9rem; border-radius: 7px; border: 1px solid var(--border);
-      font-size: .8rem; font-weight: 500; cursor: pointer; font-family: inherit;
-      background: transparent; transition: all .15s;
+    .proto-tabs { display:flex; gap:.5rem; padding:.75rem 1.5rem 0; }
+    .ptab { padding:.35rem .9rem; border-radius:7px; border:1px solid var(--border); font-size:.8rem; font-weight:500; cursor:pointer; font-family:inherit; background:transparent; transition:all .15s; }
+    .ptab:hover { background:var(--bg); }
+    .ptab.active.btc { background:var(--btc);  border-color:var(--btc);  color:#fff; }
+    .ptab.active.eth { background:var(--eth); border-color:var(--eth); color:#fff; }
+
+    /* metric / algorithm pills */
+    .pill-row { display:flex; flex-wrap:wrap; gap:.4rem; padding:.6rem 1.5rem 0; }
+    .sel-pill {
+      padding:.25rem .75rem; border-radius:99px; font-size:.76rem; font-weight:500;
+      border:1px solid var(--border); background:transparent; cursor:pointer;
+      font-family:inherit; transition:all .15s; color:var(--muted);
     }
-    .ptab:hover { background: var(--bg); }
-    .ptab.active.btc { background: var(--btc);  border-color: var(--btc);  color: #fff; }
-    .ptab.active.eth { background: var(--eth); border-color: var(--eth); color: #fff; }
+    .sel-pill:hover { background:var(--bg); }
+    .sel-pill.active { background:var(--blue-light); border-color:var(--blue); color:var(--blue); }
+    .sel-pill.active.multi { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .pill-row-label { font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:.6rem 1.5rem 0; display:block; }
+
+    /* radar sub-mode */
+    .radar-row { display:flex; gap:.5rem; padding:.5rem 1.5rem 0; align-items:center; }
+    .radar-row span { font-size:.78rem; color:var(--muted); margin-right:.25rem; }
 
     /* ── Best result cards ──────────────────────────── */
-    .best-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px,1fr)); gap: .7rem; margin: 1.25rem 0; }
-    .best-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: .875rem 1rem; }
-    .best-card .metric { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .25rem; }
-    .best-card .alg    { font-weight: 700; font-size: .9rem; margin-bottom: .2rem; }
-    .best-card .r2     { font-size: 1.0625rem; font-weight: 700; }
-    .r2-perfect { color: #059669; }
-    .r2-high    { color: var(--blue); }
-    .r2-low     { color: var(--muted); }
+    .best-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.7rem; margin:1.25rem 0; }
+    .best-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:.875rem 1rem; }
+    .best-card .metric { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:.25rem; }
+    .best-card .alg    { font-weight:700; font-size:.9rem; margin-bottom:.2rem; }
+    .best-card .r2     { font-size:1.0625rem; font-weight:700; }
+    .r2-perfect { color:#059669; }
+    .r2-high    { color:var(--blue); }
+    .r2-low     { color:var(--muted); }
 
     /* ── Spinner ────────────────────────────────────── */
-    .loading { text-align: center; padding: 3rem; color: var(--muted); font-size: .875rem; }
-    .spin {
-      display: inline-block; width: 20px; height: 20px;
-      border: 2px solid var(--border); border-top-color: var(--blue);
-      border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: .75rem;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading { text-align:center; padding:3rem; color:var(--muted); font-size:.875rem; }
+    .spin { display:inline-block; width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--blue); border-radius:50%; animation:spin .8s linear infinite; margin-bottom:.75rem; }
+    @keyframes spin { to { transform:rotate(360deg); } }
 
     /* ── Findings list ──────────────────────────────── */
-    .findings { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .875rem; }
-    .findings li { display: flex; gap: .75rem; align-items: flex-start; }
-    .findings .num { color: var(--blue); font-weight: 700; flex-shrink: 0; font-size: .9rem; min-width: 1.5rem; }
+    .findings { list-style:none; padding:0; display:flex; flex-direction:column; gap:.875rem; }
+    .findings li { display:flex; gap:.75rem; align-items:flex-start; }
+    .findings .num { color:var(--blue); font-weight:700; flex-shrink:0; min-width:1.5rem; }
 
     /* ── Family legend ──────────────────────────────── */
-    .flegend { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
-    .fitem   { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); }
-    .fdot    { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .flegend { display:flex; flex-wrap:wrap; gap:.75rem; margin:1rem 0; }
+    .fitem   { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:var(--muted); }
+    .fdot    { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
 
     /* ── Footer ─────────────────────────────────────── */
-    footer {
-      background: #0f172a; color: rgba(255,255,255,.55);
-      padding: 3rem 0; font-size: .875rem;
-    }
-    footer .fg { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-    footer h4  { color: #fff; font-size: .875rem; margin-bottom: .75rem; }
-    footer a   { color: rgba(255,255,255,.55); }
-    footer a:hover { color: #fff; text-decoration: none; }
-    footer p   { margin-bottom: .4rem; color: rgba(255,255,255,.55); }
-    .bibtex {
-      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
-      border-radius: var(--r); padding: 1rem; font-size: .78rem;
-      line-height: 1.7; color: rgba(255,255,255,.6); overflow-x: auto; white-space: pre;
-    }
+    footer { background:#0f172a; color:rgba(255,255,255,.55); padding:3rem 0; font-size:.875rem; }
+    footer .fg { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+    footer h4 { color:#fff; font-size:.875rem; margin-bottom:.75rem; }
+    footer a  { color:rgba(255,255,255,.55); }
+    footer a:hover { color:#fff; text-decoration:none; }
+    footer p { margin-bottom:.4rem; color:rgba(255,255,255,.55); }
+    .bibtex { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:var(--r); padding:1rem; font-size:.78rem; line-height:1.7; color:rgba(255,255,255,.6); overflow-x:auto; white-space:pre; }
 
     /* ── Responsive ─────────────────────────────────── */
-    @media (max-width: 640px) {
-      .two-col { grid-template-columns: 1fr; }
-      .stats   { flex-direction: column; }
-      footer .fg { grid-template-columns: 1fr; }
-      h1 { font-size: 1.625rem; }
+    @media(max-width:640px){
+      .two-col { grid-template-columns:1fr; }
+      .stats   { flex-direction:column; }
+      footer .fg { grid-template-columns:1fr; }
+      h1 { font-size:1.625rem; }
     }
   </style>
 </head>
@@ -261,7 +203,7 @@
     <a href="#pipeline">Pipeline ML</a>
     <a href="#resultados-btc">Bitcoin</a>
     <a href="#resultados-eth">Ethereum</a>
-    <a href="#comparativo">Comparativo</a>
+    <a href="#comparativo">Explorer</a>
     <a href="#conclusao">Conclusão</a>
     <a href="https://github.com/WillianMR/blockchain-performance-ml" target="_blank" rel="noopener">→ GitHub</a>
   </div>
@@ -274,33 +216,25 @@
     <h1>Predição de Métricas de Desempenho de Redes Blockchain com Aprendizado de Máquina</h1>
     <p class="subtitle">
       Combinamos simulação de eventos discretos e aprendizado de máquina para prever
-      throughput, volume de blocos, volume de transações, Tx/bloco e taxas de bifurcação
-      nos protocolos Bitcoin (PoW) e Ethereum (PoW + GHOST) a partir dos parâmetros
-      de configuração da rede.
+      throughput, volume de blocos, transações, Tx/bloco e taxas de bifurcação nos
+      protocolos Bitcoin (PoW) e Ethereum (PoW + GHOST) a partir dos parâmetros de configuração.
     </p>
     <p class="authors">Willian M. Rodrigues · Silvia D. Rissino · Karin S. Komati</p>
-
     <div class="stats">
       <div class="stat"><div class="val">36.915</div><div class="lbl">Cenários simulados</div></div>
-      <div class="stat"><div class="val">11</div><div class="lbl">Algoritmos avaliados</div></div>
+      <div class="stat"><div class="val">11</div><div class="lbl">Algoritmos</div></div>
       <div class="stat"><div class="val">5 + 6</div><div class="lbl">Métricas BTC + ETH</div></div>
       <div class="stat"><div class="val">1,0000</div><div class="lbl">Melhor R² obtido</div></div>
     </div>
-
     <div class="hero-tags">
-      <span class="htag">Blockchain</span>
-      <span class="htag">Machine Learning</span>
-      <span class="htag">Simulação Discreta</span>
-      <span class="htag">BlockSim</span>
-      <span class="htag">Optuna / TPE</span>
-      <span class="htag">SHAP</span>
-      <span class="htag">Bitcoin</span>
-      <span class="htag">Ethereum</span>
+      <span class="htag">Blockchain</span><span class="htag">Machine Learning</span>
+      <span class="htag">Simulação Discreta</span><span class="htag">BlockSim</span>
+      <span class="htag">Optuna / TPE</span><span class="htag">SHAP</span>
+      <span class="htag">Bitcoin</span><span class="htag">Ethereum</span>
     </div>
   </div>
 </header>
 
-<!-- ─── Main ─────────────────────────────────────────────────────────────── -->
 <main>
 
 <!-- ── Contexto ──────────────────────────────────────────────────────────── -->
@@ -310,37 +244,26 @@
     <h2>Por que prever o desempenho de blockchains?</h2>
     <p>
       Redes blockchain apresentam comportamento emergente e não-linear: throughput,
-      latência e taxas de bifurcação resultam da interação entre dezenas de parâmetros
-      — intervalo de bloco, número de mineradores, tamanho de bloco e taxa de chegada
-      de transações. Ajustar esses parâmetros para otimizar o desempenho é um
-      problema de alta dimensionalidade que impede análise puramente analítica e
-      torna cada nova configuração cara de simular.
+      latência e taxas de bifurcação resultam da interação entre dezenas de parâmetros.
+      Ajustar esses parâmetros é um problema de alta dimensionalidade que impede análise
+      puramente analítica e torna cada nova configuração cara de simular.
     </p>
     <p>
       Este trabalho propõe modelos de aprendizado de máquina treinados sobre dados de
-      simulação como <em>substitutos rápidos</em> (<em>surrogate models</em>): uma vez
-      treinados, estimam qualquer métrica de desempenho a partir dos parâmetros de
-      configuração em milissegundos, sem nova simulação. O objetivo é duplo — entender
-      a importância de cada parâmetro via análise SHAP e construir modelos generalizáveis
-      para dois paradigmas de consenso.
+      simulação como <em>substitutos rápidos</em>: uma vez treinados, estimam qualquer
+      métrica de desempenho em milissegundos, sem nova simulação. A análise SHAP revela
+      quais parâmetros mais impactam cada protocolo.
     </p>
-
     <div class="two-col">
       <div class="card btc">
         <span class="pill btc" style="margin-bottom:.75rem">₿ Bitcoin</span>
         <p style="font-size:.85rem;color:var(--muted);margin-bottom:.375rem">Proof of Work clássico</p>
         <strong>5.040 cenários · 5 métricas</strong>
-        <p style="font-size:.85rem;margin-top:.25rem;margin-bottom:0">
-          Grade: nós × intervalo × tamanho de bloco
-        </p>
       </div>
       <div class="card eth">
         <span class="pill eth" style="margin-bottom:.75rem">Ξ Ethereum</span>
         <p style="font-size:.85rem;color:var(--muted);margin-bottom:.375rem">PoW + protocolo GHOST</p>
         <strong>31.875 cenários · 6 métricas</strong>
-        <p style="font-size:.85rem;margin-top:.25rem;margin-bottom:0">
-          Grade: nós × intervalo × atraso de propagação × tempo de simulação
-        </p>
       </div>
     </div>
   </div>
@@ -354,11 +277,10 @@
     <p>
       Os dados foram gerados com o
       <a href="https://github.com/maher243/BlockSim" target="_blank" rel="noopener">BlockSim</a>
-      (Alharby &amp; van Moorsel, 2020) estendido com dados históricos de blocos Bitcoin
-      SegWit (Basile et al., 2022). Cada cenário varia os parâmetros em uma grade
-      completa, cobrindo condições de rede realistas e extremas.
+      (Alharby &amp; van Moorsel, 2020) estendido com dados históricos de blocos Bitcoin SegWit.
+      Dois erros críticos foram identificados e corrigidos no modelo Ethereum — sem essas
+      correções, os dados seriam inválidos para o aprendizado de máquina.
     </p>
-
     <div class="two-col">
       <div>
         <span class="pill btc" style="margin-bottom:.75rem">Bitcoin — parâmetros</span>
@@ -385,13 +307,6 @@
       </div>
     </div>
 
-    <h3 style="margin-top:2rem">Dois bugs críticos corrigidos no BlockSim Ethereum</h3>
-    <p>
-      Durante o desenvolvimento, dois erros críticos foram identificados e corrigidos
-      no modelo Ethereum original. Sem essas correções, os dados simulados seriam
-      inválidos para o aprendizado de máquina.
-    </p>
-
     <div class="codeblock">
       <div class="code-hdr">Models/Ethereum/Consensus.py — Bug 1: intervalo de bloco ignorado</div>
       <pre><span class="ln-cmt"># Antes — ignora p.Binterval; produz ~60× mais blocos que o esperado</span>
@@ -399,7 +314,6 @@
 <span class="ln-cmt"># Depois — tempo médio entre blocos = Binterval / fatia do minerador</span>
 <span class="ln-add">+ return random.expovariate(miner_share / p.Binterval)</span></pre>
     </div>
-
     <div class="codeblock">
       <div class="code-hdr">Models/Ethereum/BlockCommit.py — Bug 2: propagação de blocos instantânea</div>
       <pre><span class="ln-cmt"># Antes — API alterada causava atraso zero em todos os cenários</span>
@@ -407,13 +321,10 @@
 <span class="ln-cmt"># Depois — amostra de Exponencial(média = p.Bdelay)</span>
 <span class="ln-add">+ block_delay = random.expovariate(1 / p.Bdelay)</span></pre>
     </div>
-
     <div class="callout warn">
       <strong>Impacto dos bugs</strong>
-      O Bug 1 produzia ~60× mais blocos do que o configurado em p.Binterval.
-      O Bug 2 zerava uncle rate e stale rate em todos os cenários, independente
-      do atraso de propagação configurado — tornando essas métricas inutilizáveis
-      sem a correção.
+      Bug 1: ~60× mais blocos que o configurado. Bug 2: uncle rate e stale rate
+      artificialmente zero em todos os cenários, independente do atraso configurado.
     </div>
   </div>
 </section>
@@ -424,44 +335,21 @@
     <p class="sec-label">Metodologia</p>
     <h2>Pipeline de Aprendizado de Máquina</h2>
     <p>
-      Para cada combinação protocolo × métrica-alvo, os 11 algoritmos foram avaliados
-      em um pipeline padronizado: otimização de hiperparâmetros via
-      <strong>Optuna/TPE</strong> (50 tentativas, <em>Tree-structured Parzen Estimator</em>),
-      avaliação por <strong>validação cruzada 5-fold</strong> e análise de importância
-      de variáveis via <strong>SHAP</strong> (<em>SHapley Additive exPlanations</em>).
+      Para cada combinação protocolo × métrica-alvo, os 11 algoritmos foram avaliados com
+      otimização de hiperparâmetros via <strong>Optuna/TPE</strong> (50 tentativas),
+      <strong>validação cruzada 5-fold</strong> e análise de importância via
+      <strong>SHAP</strong>.
     </p>
-
     <table class="ptable" style="margin-top:1.25rem">
       <thead><tr><th>Família</th><th>Algoritmos</th></tr></thead>
       <tbody>
-        <tr>
-          <td><span class="pill gray">Linear</span></td>
-          <td>Regressão Linear, Ridge, ElasticNet</td>
-        </tr>
-        <tr>
-          <td><span class="pill" style="background:#fef3c7;color:#92400e">Por Instância</span></td>
-          <td>KNN (K-Nearest Neighbors)</td>
-        </tr>
-        <tr>
-          <td><span class="pill" style="background:#f3e8ff;color:#6b21a8">Kernel</span></td>
-          <td>SVR (Support Vector Regressor)</td>
-        </tr>
-        <tr>
-          <td><span class="pill blue">Ensemble de Árvores</span></td>
-          <td>Random Forest, Extra Trees, XGBoost, LightGBM, CatBoost</td>
-        </tr>
-        <tr>
-          <td><span class="pill" style="background:#ecfdf5;color:#065f46">Rede Neural</span></td>
-          <td>MLP (Multilayer Perceptron)</td>
-        </tr>
+        <tr><td><span class="pill gray">Linear</span></td><td>Regressão Linear, Ridge, ElasticNet</td></tr>
+        <tr><td><span class="pill" style="background:#fef3c7;color:#92400e">Por Instância</span></td><td>KNN</td></tr>
+        <tr><td><span class="pill" style="background:#f3e8ff;color:#6b21a8">Kernel</span></td><td>SVR</td></tr>
+        <tr><td><span class="pill blue">Ensemble de Árvores</span></td><td>Random Forest, Extra Trees, XGBoost, LightGBM, CatBoost</td></tr>
+        <tr><td><span class="pill" style="background:#ecfdf5;color:#065f46">Rede Neural</span></td><td>MLP</td></tr>
       </tbody>
     </table>
-
-    <div class="callout" style="margin-top:1.25rem">
-      A métrica principal de avaliação é o <strong>R²</strong> (coeficiente de determinação):
-      valores próximos de 1,0 indicam excelente ajuste. RMSE, MAE e MAPE complementam
-      a análise em unidades absolutas e percentuais.
-    </div>
   </div>
 </section>
 
@@ -471,37 +359,26 @@
     <p class="sec-label" style="color:var(--btc-dark)">Resultados · Bitcoin</p>
     <h2>Desempenho preditivo — Bitcoin (PoW)</h2>
     <p>
-      No protocolo Bitcoin, as métricas de fluxo (<em>Tx/Bloco</em>, <em>Total de Blocos</em>,
-      <em>Throughput</em>, <em>Total Tx</em>) são altamente previsíveis — os melhores
-      algoritmos atingem R² ≥ 0,97. O único caso problemático é
-      <em>Stale Rate</em>: com 76% dos cenários com valor zero (redes pequenas com baixa
-      latência raramente produzem blocos obsoletos), qualquer modelo está
-      estruturalmente limitado a R² ≈ 0,11 — não é uma falha dos algoritmos,
-      mas uma característica dos dados.
+      Métricas de fluxo (Tx/Bloco, Total de Blocos, Throughput, Total Tx) são altamente
+      previsíveis com R² ≥ 0,97. <em>Stale Rate</em> é o único caso patológico: 76% dos
+      cenários com valor zero, limitando estruturalmente qualquer modelo a R² ≈ 0,11.
     </p>
   </div>
-
   <div class="wide">
     <div class="chart-box">
       <div class="chart-head">
         <h3>Mapa de desempenho — Bitcoin</h3>
-        <p class="chart-cap">R² médio (5-fold CV) por algoritmo e métrica. Azul mais escuro = melhor ajuste. Passe o cursor para ver o valor exato.</p>
+        <p class="chart-cap">R² médio (5-fold CV). Azul mais escuro = melhor ajuste. Passe o cursor para o valor exato.</p>
       </div>
-      <div class="chart-body" id="heatmap-btc">
-        <div class="loading"><div class="spin"></div><br>Carregando dados…</div>
-      </div>
+      <div class="chart-body" id="heatmap-btc"><div class="loading"><div class="spin"></div><br>Carregando…</div></div>
     </div>
   </div>
-
   <div class="wrap">
     <p style="font-weight:600;margin-bottom:.5rem">Melhor resultado por métrica:</p>
     <div class="best-grid" id="best-btc"></div>
-
     <div class="callout warn" style="margin-top:1rem">
       <strong>⚠ Bitcoin Stale Rate</strong>
-      R² ≈ 0,11 é esperado e documentado. A métrica é estruturalmente desequilibrada
-      (76% de zeros), tornando o R² não-interpretável como indicador de qualidade
-      do modelo neste caso.
+      R² ≈ 0,11 é esperado: métrica desequilibrada (76% de zeros). Não representa falha dos modelos.
     </div>
   </div>
 </section>
@@ -512,66 +389,84 @@
     <p class="sec-label" style="color:var(--eth-dark)">Resultados · Ethereum</p>
     <h2>Desempenho preditivo — Ethereum (PoW + GHOST)</h2>
     <p>
-      No Ethereum, o protocolo GHOST torna o sistema mais determinístico em relação
-      aos parâmetros de entrada. Em contraste com o Bitcoin, <em>Stale Rate</em>
-      e <em>Uncle Rate</em> são altamente previsíveis (R² ≈ 0,978), pois existe
-      uma relação direta e parametrizável entre atraso de propagação, intervalo de
-      bloco e a probabilidade de inclusão de uncle blocks pelo protocolo GHOST.
-      As demais métricas atingem R² ≥ 0,993.
+      O protocolo GHOST torna o comportamento mais determinístico. Em contraste com o
+      Bitcoin, <em>Stale Rate</em> e <em>Uncle Rate</em> são altamente previsíveis
+      (R² ≈ 0,978), pois existe relação direta entre atraso de propagação, intervalo de
+      bloco e a taxa de uncle blocks. As demais métricas atingem R² ≥ 0,993.
     </p>
   </div>
-
   <div class="wide">
     <div class="chart-box">
       <div class="chart-head">
         <h3>Mapa de desempenho — Ethereum</h3>
-        <p class="chart-cap">R² médio (5-fold CV) por algoritmo e métrica. Uncle Rate e Stale Rate apresentam R² ≥ 0,97 — padrão oposto ao Bitcoin.</p>
+        <p class="chart-cap">Uncle Rate e Stale Rate com R² ≥ 0,97 — padrão oposto ao Bitcoin.</p>
       </div>
-      <div class="chart-body" id="heatmap-eth">
-        <div class="loading"><div class="spin"></div><br>Carregando dados…</div>
-      </div>
+      <div class="chart-body" id="heatmap-eth"><div class="loading"><div class="spin"></div><br>Carregando…</div></div>
     </div>
   </div>
-
   <div class="wrap">
     <p style="font-weight:600;margin-bottom:.5rem">Melhor resultado por métrica:</p>
     <div class="best-grid" id="best-eth"></div>
   </div>
 </section>
 
-<!-- ── Comparativo ────────────────────────────────────────────────────────── -->
+<!-- ── Explorer ──────────────────────────────────────────────────────────── -->
 <section id="comparativo">
   <div class="wrap">
-    <p class="sec-label">Análise comparativa</p>
-    <h2>R² por algoritmo e métrica — explorer interativo</h2>
+    <p class="sec-label">Explorer interativo</p>
+    <h2>Compare algoritmos, métricas e protocolos</h2>
     <p>
-      Selecione o protocolo e a métrica para comparar todos os algoritmos.
-      A superioridade dos Ensembles de Árvores é consistente — dentro dessa família,
-      CatBoost, Extra Trees e LightGBM se revezam no topo dependendo da métrica,
-      com R² frequentemente 0,40 acima dos métodos lineares.
+      Escolha o tipo de gráfico e ajuste os filtros. Combinações de algoritmos no
+      modo <strong>Radar</strong> permitem comparar perfis individuais em todas as
+      métricas simultaneamente.
     </p>
-
     <div class="flegend">
       <div class="fitem"><div class="fdot" style="background:#94a3b8"></div>Linear</div>
-      <div class="fitem"><div class="fdot" style="background:#f59e0b"></div>Por Instância (KNN)</div>
-      <div class="fitem"><div class="fdot" style="background:#8b5cf6"></div>Kernel (SVR)</div>
-      <div class="fitem"><div class="fdot" style="background:#2563eb"></div>Ensemble de Árvores</div>
-      <div class="fitem"><div class="fdot" style="background:#059669"></div>Rede Neural (MLP)</div>
+      <div class="fitem"><div class="fdot" style="background:#f59e0b"></div>KNN</div>
+      <div class="fitem"><div class="fdot" style="background:#8b5cf6"></div>SVR</div>
+      <div class="fitem"><div class="fdot" style="background:#2563eb"></div>Ensembles</div>
+      <div class="fitem"><div class="fdot" style="background:#059669"></div>MLP</div>
     </div>
   </div>
 
   <div class="wide">
     <div class="chart-box">
       <div class="chart-head">
-        <h3>Comparativo de algoritmos</h3>
-        <p class="chart-cap">R² médio (5-fold CV). Algoritmos ordenados por família. Selecione protocolo e métrica.</p>
+        <h3>Explorer de resultados</h3>
+        <p class="chart-cap" id="chart-cap-dyn">R² médio (5-fold CV) com barra de erro ±1 DP.</p>
       </div>
 
-      <div class="proto-tabs">
-        <button class="ptab active btc" id="ptab-btc" onclick="setProto('Bitcoin')">₿ Bitcoin</button>
-        <button class="ptab eth"         id="ptab-eth" onclick="setProto('Ethereum')">Ξ Ethereum</button>
+      <!-- Chart type selector -->
+      <div class="ctype-row">
+        <button class="ctype-pill active" data-type="bar"     onclick="setChartType('bar')">Barras</button>
+        <button class="ctype-pill"        data-type="scatter" onclick="setChartType('scatter')">R² × MAPE</button>
+        <button class="ctype-pill"        data-type="radar"   onclick="setChartType('radar')">Radar</button>
+        <button class="ctype-pill"        data-type="compare" onclick="setChartType('compare')">BTC × ETH</button>
+        <button class="ctype-pill"        data-type="family"  onclick="setChartType('family')">Por Família</button>
+        <button class="ctype-pill"        data-type="mape"    onclick="setChartType('mape')">Ranking MAPE</button>
       </div>
-      <div class="metric-pills" id="metric-pills"></div>
+
+      <!-- Protocol tabs (hidden on compare) -->
+      <div class="proto-tabs" id="proto-tabs">
+        <button class="ptab active btc" id="ptab-btc" onclick="setProto('Bitcoin')">₿ Bitcoin</button>
+        <button class="ptab eth"        id="ptab-eth" onclick="setProto('Ethereum')">Ξ Ethereum</button>
+      </div>
+
+      <!-- Radar sub-mode (shown only for radar) -->
+      <div class="radar-row" id="radar-row" style="display:none">
+        <span>Modo:</span>
+        <button class="sel-pill active" id="radar-fam-btn" onclick="setRadarMode('family')">Por Família</button>
+        <button class="sel-pill"        id="radar-alg-btn" onclick="setRadarMode('alg')">Algoritmos</button>
+      </div>
+
+      <!-- Metric pills (shown on bar / compare) -->
+      <span class="pill-row-label" id="metric-label" style="display:none">Métrica</span>
+      <div class="pill-row" id="metric-pills" style="display:none"></div>
+
+      <!-- Algorithm multi-select (shown on radar alg mode) -->
+      <span class="pill-row-label" id="alg-label" style="display:none">Algoritmos (múltipla seleção)</span>
+      <div class="pill-row" id="alg-pills" style="display:none"></div>
+
       <div class="chart-body" id="chart-bar">
         <div class="loading"><div class="spin"></div><br>Carregando dados…</div>
       </div>
@@ -581,10 +476,8 @@
   <div class="wrap">
     <div class="callout ok">
       <strong>Achado principal</strong>
-      Ensembles de Árvores — especialmente Extra Trees, CatBoost e LightGBM — dominam
-      em todas as métricas com comportamento regular. Métodos lineares são inadequados
-      (diferença de R² frequentemente &gt; 0,40), confirmando que a relação entre
-      parâmetros de protocolo e desempenho é intrinsecamente não-linear.
+      Ensembles de Árvores dominam em todas as métricas regulares. A diferença de R² em relação
+      a métodos lineares supera frequentemente 0,40 — evidência da não-linearidade do problema.
     </div>
   </div>
 </section>
@@ -594,44 +487,18 @@
   <div class="wrap">
     <p class="sec-label">Síntese</p>
     <h2>Principais conclusões</h2>
-
     <ul class="findings">
-      <li>
-        <span class="num">01</span>
-        <span>Métricas de fluxo (Throughput, Total Blocos, Total Tx, Tx/Bloco)
-        são altamente previsíveis com Ensembles de Árvores em ambos os protocolos
-        (R² ≥ 0,97), com custo de inferência em milissegundos.</span>
-      </li>
-      <li>
-        <span class="num">02</span>
-        <span>Bitcoin <em>Stale Rate</em> é estruturalmente imprevisível (R² ≈ 0,11)
-        por desequilíbrio nos dados (76% de zeros) — não por limitação dos modelos.</span>
-      </li>
-      <li>
-        <span class="num">03</span>
-        <span>Ethereum <em>Stale Rate</em> e <em>Uncle Rate</em> são altamente previsíveis
-        (R² ≈ 0,978), refletindo o comportamento determinístico do protocolo GHOST
-        em relação ao atraso de propagação e ao intervalo de bloco.</span>
-      </li>
-      <li>
-        <span class="num">04</span>
-        <span>Métodos lineares são inadequados para este problema: a não-linearidade
-        das relações protocolo → desempenho exige modelos com capacidade expressiva
-        suficiente para capturar interações de alta ordem.</span>
-      </li>
-      <li>
-        <span class="num">05</span>
-        <span>A análise SHAP revelou que <em>taxa de transações</em> e <em>tamanho do bloco</em>
-        dominam no Bitcoin, enquanto <em>atraso de propagação</em> e
-        <em>intervalo de bloco</em> dominam as métricas de bifurcação no Ethereum.</span>
-      </li>
+      <li><span class="num">01</span><span>Métricas de fluxo são altamente previsíveis com Ensembles de Árvores em ambos os protocolos (R² ≥ 0,97).</span></li>
+      <li><span class="num">02</span><span>Bitcoin <em>Stale Rate</em> é estruturalmente imprevisível (R² ≈ 0,11) por desequilíbrio nos dados, não por limitação dos modelos.</span></li>
+      <li><span class="num">03</span><span>Ethereum <em>Stale Rate</em> e <em>Uncle Rate</em> são altamente previsíveis (R² ≈ 0,978), refletindo o comportamento determinístico do protocolo GHOST.</span></li>
+      <li><span class="num">04</span><span>Métodos lineares são inadequados: a relação parâmetros → desempenho é intrinsecamente não-linear, exigindo modelos com alta capacidade expressiva.</span></li>
+      <li><span class="num">05</span><span>SHAP revelou que <em>taxa de transações</em> e <em>tamanho do bloco</em> dominam no Bitcoin; <em>atraso de propagação</em> e <em>intervalo de bloco</em> dominam as métricas de bifurcação no Ethereum.</span></li>
     </ul>
   </div>
 </section>
 
 </main>
 
-<!-- ─── Footer ───────────────────────────────────────────────────────────── -->
 <footer>
   <div class="wrap">
     <div class="fg">
@@ -658,7 +525,6 @@
   </div>
 </footer>
 
-<!-- ─── Scripts ───────────────────────────────────────────────────────────── -->
 <script>
 /* ── Config ──────────────────────────────────────────────────────────────── */
 const CSV_URL = 'https://raw.githubusercontent.com/WillianMR/blockchain-performance-ml/main/data/ml_results_final.csv';
@@ -675,40 +541,69 @@ const ALG_FAMILY = {
   LinearRegression:'Linear', Ridge:'Linear', ElasticNet:'Linear',
   KNN:'Instância', SVR:'Kernel',
   RandomForest:'Ensemble', ExtraTrees:'Ensemble', XGBoost:'Ensemble',
-  LightGBM:'Ensemble', CatBoost:'Ensemble',
-  MLP:'Neural'
+  LightGBM:'Ensemble', CatBoost:'Ensemble', MLP:'Neural'
 };
 
-const FAMILY_COLOR = {
-  Linear:'#94a3b8', Instância:'#f59e0b', Kernel:'#8b5cf6',
-  Ensemble:'#2563eb', Neural:'#059669'
+const FAMILY_COLOR = { Linear:'#94a3b8', Instância:'#f59e0b', Kernel:'#8b5cf6', Ensemble:'#2563eb', Neural:'#059669' };
+
+const FAMILY_ALGS = {
+  Linear:   ['LinearRegression','Ridge','ElasticNet'],
+  Instância:['KNN'],
+  Kernel:   ['SVR'],
+  Ensemble: ['RandomForest','ExtraTrees','XGBoost','LightGBM','CatBoost'],
+  Neural:   ['MLP']
 };
 
-const BTC_METRICS = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale Rate'];
-const ETH_METRICS = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale Rate','Uncle Rate'];
+const ALG_COLORS = {
+  ExtraTrees:'#1d4ed8', RandomForest:'#2563eb', LightGBM:'#3b82f6',
+  CatBoost:'#60a5fa', XGBoost:'#93c5fd',
+  MLP:'#059669', SVR:'#8b5cf6', KNN:'#f59e0b',
+  ElasticNet:'#94a3b8', Ridge:'#64748b', LinearRegression:'#475569'
+};
+
+const METRIC_COLOR = {
+  'Total Blocos':'#2563eb', 'Throughput':'#059669', 'Total Tx':'#8b5cf6',
+  'Tx/Bloco':'#f59e0b', 'Stale Rate':'#ef4444', 'Uncle Rate':'#ec4899'
+};
+
+const BTC_METRICS    = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale Rate'];
+const ETH_METRICS    = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale Rate','Uncle Rate'];
+const SHARED_METRICS = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale Rate'];
+
+const CHART_CAPS = {
+  bar:     'R² médio (5-fold CV) por algoritmo. Barras de erro = ±1 DP entre folds.',
+  scatter: 'Cada ponto = um algoritmo em uma métrica. Ideal: canto superior esquerdo (R² alto, MAPE baixo).',
+  radar:   'Perfil de desempenho por família ou algoritmos individuais. Maior área = melhor cobertura.',
+  compare: 'Comparativo direto Bitcoin × Ethereum para a mesma métrica e todos os algoritmos.',
+  family:  'R² médio por família de algoritmos em cada métrica. Bitcoin Stale Rate excluído (caso patológico).',
+  mape:    'Ranking por MAPE (%) — menor é melhor. Mostra o erro percentual absoluto médio por algoritmo.'
+};
 
 const BEST = {
   Bitcoin: {
-    'Tx/Bloco':     { alg:'Extra Trees', r2:'1,0000', cls:'r2-perfect' },
-    'Total Blocos': { alg:'Extra Trees', r2:'0,9851', cls:'r2-high' },
-    'Throughput':   { alg:'LightGBM',   r2:'0,9716', cls:'r2-high' },
-    'Total Tx':     { alg:'CatBoost',   r2:'0,9795', cls:'r2-high' },
-    'Stale Rate':   { alg:'XGBoost',    r2:'0,1072', cls:'r2-low' }
+    'Tx/Bloco':     {alg:'Extra Trees',r2:'1,0000',cls:'r2-perfect'},
+    'Total Blocos': {alg:'Extra Trees',r2:'0,9851',cls:'r2-high'},
+    'Throughput':   {alg:'LightGBM',   r2:'0,9716',cls:'r2-high'},
+    'Total Tx':     {alg:'CatBoost',   r2:'0,9795',cls:'r2-high'},
+    'Stale Rate':   {alg:'XGBoost',    r2:'0,1072',cls:'r2-low'}
   },
   Ethereum: {
-    'Total Blocos': { alg:'CatBoost',   r2:'0,9996', cls:'r2-perfect' },
-    'Throughput':   { alg:'CatBoost',   r2:'0,9962', cls:'r2-perfect' },
-    'Total Tx':     { alg:'CatBoost',   r2:'0,9980', cls:'r2-perfect' },
-    'Tx/Bloco':     { alg:'LightGBM',   r2:'0,9931', cls:'r2-perfect' },
-    'Stale Rate':   { alg:'CatBoost',   r2:'0,9784', cls:'r2-high' },
-    'Uncle Rate':   { alg:'CatBoost',   r2:'0,9789', cls:'r2-high' }
+    'Total Blocos': {alg:'CatBoost',   r2:'0,9996',cls:'r2-perfect'},
+    'Throughput':   {alg:'CatBoost',   r2:'0,9962',cls:'r2-perfect'},
+    'Total Tx':     {alg:'CatBoost',   r2:'0,9980',cls:'r2-perfect'},
+    'Tx/Bloco':     {alg:'LightGBM',   r2:'0,9931',cls:'r2-perfect'},
+    'Stale Rate':   {alg:'CatBoost',   r2:'0,9784',cls:'r2-high'},
+    'Uncle Rate':   {alg:'CatBoost',   r2:'0,9789',cls:'r2-high'}
   }
 };
 
 /* ── State ───────────────────────────────────────────────────────────────── */
-let DATA = [];
-let curProto  = 'Bitcoin';
-let curMetric = 'Total Blocos';
+let DATA         = [];
+let curProto     = 'Bitcoin';
+let curMetric    = 'Total Blocos';
+let curChartType = 'bar';
+let curRadarMode = 'family';
+let selAlgs      = new Set(['ExtraTrees','LightGBM','MLP','SVR']);
 
 /* ── Helpers ─────────────────────────────────────────────────────────────── */
 function dedup(rows) {
@@ -720,62 +615,57 @@ function dedup(rows) {
   return [...m.values()];
 }
 
-function get(blockchain, target, algorithm) {
-  return DATA.find(r => r.blockchain===blockchain && r.target===target && r.algorithm===algorithm);
+function get(bc, tgt, alg) {
+  return DATA.find(r => r.blockchain===bc && r.target===tgt && r.algorithm===alg);
 }
 
 function fmt(v) {
   return v !== null && v !== undefined ? (+v).toFixed(4).replace('.', ',') : '—';
 }
 
+function avg(arr) { return arr.length ? arr.reduce((s,v)=>s+v,0)/arr.length : 0; }
+
 /* ── CSV load ─────────────────────────────────────────────────────────────── */
 Papa.parse(CSV_URL, {
-  download: true, header: true, skipEmptyLines: true,
-  complete({ data }) {
+  download:true, header:true, skipEmptyLines:true,
+  complete({data}) {
     DATA = dedup(data);
     buildHeatmap('Bitcoin',  'heatmap-btc', BTC_METRICS);
     buildHeatmap('Ethereum', 'heatmap-eth', ETH_METRICS);
     buildBestCards('Bitcoin',  'best-btc', BTC_METRICS);
     buildBestCards('Ethereum', 'best-eth', ETH_METRICS);
-    buildMetricPills();
-    buildBarChart();
+    updateControls();
+    buildChart();
   },
   error() {
     ['heatmap-btc','heatmap-eth','chart-bar'].forEach(id => {
       document.getElementById(id).innerHTML =
-        '<p style="padding:2rem;color:#ef4444;text-align:center">Erro ao carregar os dados do CSV.</p>';
+        '<p style="padding:2rem;color:#ef4444;text-align:center">Erro ao carregar os dados.</p>';
     });
   }
 });
 
 /* ── Heatmap ─────────────────────────────────────────────────────────────── */
 function buildHeatmap(proto, id, metrics) {
-  const algs   = ALG_ORDER.filter(a => DATA.some(r => r.blockchain===proto && r.algorithm===a));
-  const yLbls  = algs.map(a => ALG_LABEL[a]);
-  const xLbls  = metrics;
-
+  const algs = ALG_ORDER.filter(a => DATA.some(r => r.blockchain===proto && r.algorithm===a));
   const z    = algs.map(a => metrics.map(m => { const r=get(proto,m,a); return r ? +r.r2_mean : null; }));
-  const text = z.map(row => row.map(v => v !== null ? fmt(v) : '—'));
+  const text = z.map(row => row.map(v => v!==null ? fmt(v) : '—'));
 
   Plotly.newPlot(id, [{
-    type:'heatmap', z, x:xLbls, y:yLbls, text,
+    type:'heatmap', z, x:metrics, y:algs.map(a=>ALG_LABEL[a]), text,
     texttemplate:'%{text}',
-    colorscale:[
-      [0,'#f8fafc'],[0.15,'#dbeafe'],[0.5,'#3b82f6'],
-      [0.85,'#1d4ed8'],[1,'#1e3a8a']
-    ],
-    zmin:0, zmax:1,
-    showscale:true,
-    colorbar:{ title:{text:'R²',side:'right'}, thickness:14, len:.85 },
-    hovertemplate:'<b>%{y}</b><br>Métrica: %{x}<br>R² = %{text}<extra></extra>'
+    colorscale:[[0,'#f8fafc'],[0.15,'#dbeafe'],[0.5,'#3b82f6'],[0.85,'#1d4ed8'],[1,'#1e3a8a']],
+    zmin:0, zmax:1, showscale:true,
+    colorbar:{title:{text:'R²',side:'right'}, thickness:14, len:.85},
+    hovertemplate:'<b>%{y}</b><br>%{x}<br>R² = %{text}<extra></extra>'
   }], {
-    margin:{ l:118, r:70, t:16, b:70 },
-    height: algs.length * 34 + 100,
-    xaxis:{ tickfont:{size:11}, fixedrange:true },
-    yaxis:{ tickfont:{size:11}, fixedrange:true },
-    font:{ family:'Inter, sans-serif', size:11 },
+    margin:{l:118,r:70,t:16,b:70},
+    height: algs.length*34+100,
+    xaxis:{tickfont:{size:11},fixedrange:true},
+    yaxis:{tickfont:{size:11},fixedrange:true},
+    font:{family:'Inter, sans-serif',size:11},
     paper_bgcolor:'white', plot_bgcolor:'white'
-  }, { responsive:true, displayModeBar:false });
+  }, {responsive:true, displayModeBar:false});
 }
 
 /* ── Best cards ──────────────────────────────────────────────────────────── */
@@ -789,54 +679,261 @@ function buildBestCards(proto, id, metrics) {
     </div>`).join('');
 }
 
-/* ── Metric pills (explorer) ─────────────────────────────────────────────── */
+/* ── Controls visibility ─────────────────────────────────────────────────── */
+function updateControls() {
+  const t = curChartType;
+
+  // Protocol tabs
+  document.getElementById('proto-tabs').style.display = t==='compare' ? 'none' : 'flex';
+
+  // Radar sub-mode
+  document.getElementById('radar-row').style.display = t==='radar' ? 'flex' : 'none';
+
+  // Metric pills
+  const showMetric = t==='bar' || t==='compare' || t==='mape';
+  document.getElementById('metric-label').style.display = showMetric ? 'block' : 'none';
+  document.getElementById('metric-pills').style.display = showMetric ? 'flex'  : 'none';
+
+  // Algorithm pills (only for radar + alg mode)
+  const showAlgs = t==='radar' && curRadarMode==='alg';
+  document.getElementById('alg-label').style.display = showAlgs ? 'block' : 'none';
+  document.getElementById('alg-pills').style.display = showAlgs ? 'flex'  : 'none';
+
+  if (showMetric) buildMetricPills();
+  if (showAlgs)   buildAlgPills();
+}
+
+/* ── Metric pills ────────────────────────────────────────────────────────── */
 function buildMetricPills() {
-  const metrics = curProto === 'Bitcoin' ? BTC_METRICS : ETH_METRICS;
+  const metrics = curChartType==='compare' ? SHARED_METRICS :
+                  (curProto==='Bitcoin' ? BTC_METRICS : ETH_METRICS);
+  if (!metrics.includes(curMetric)) curMetric = metrics[0];
   document.getElementById('metric-pills').innerHTML = metrics.map(m => `
-    <button class="mpill${m===curMetric?' active':''}" onclick="setMetric('${m}')">${m}</button>
+    <button class="sel-pill${m===curMetric?' active':''}" onclick="setMetric('${m}')">${m}</button>
   `).join('');
 }
 
-/* ── Bar chart (explorer) ────────────────────────────────────────────────── */
-function buildBarChart() {
-  const rows  = DATA.filter(r => r.blockchain===curProto && r.target===curMetric);
-  const algs  = ALG_ORDER.filter(a => rows.some(r => r.algorithm===a));
-  const vals  = algs.map(a => { const r=rows.find(x=>x.algorithm===a); return r ? +r.r2_mean : 0; });
-  const stds  = algs.map(a => { const r=rows.find(x=>x.algorithm===a); return r ? +r.r2_std  : 0; });
-  const colors= algs.map(a => FAMILY_COLOR[ALG_FAMILY[a]]);
-  const xLbls = algs.map(a => ALG_LABEL[a]);
+/* ── Algorithm pills (multi-select) ─────────────────────────────────────── */
+function buildAlgPills() {
+  document.getElementById('alg-pills').innerHTML = ALG_ORDER.map(a => `
+    <button class="sel-pill${selAlgs.has(a)?' active multi':''}"
+            onclick="toggleAlg('${a}')"
+            style="${selAlgs.has(a)?`border-color:${ALG_COLORS[a]};background:${ALG_COLORS[a]};color:#fff`:''}"
+    >${ALG_LABEL[a]}</button>
+  `).join('');
+}
 
+/* ── Chart dispatcher ────────────────────────────────────────────────────── */
+function buildChart() {
+  document.getElementById('chart-cap-dyn').textContent = CHART_CAPS[curChartType];
+  switch(curChartType) {
+    case 'bar':     buildBarChart();    break;
+    case 'scatter': buildScatter();     break;
+    case 'radar':   buildRadar();       break;
+    case 'compare': buildCompare();     break;
+    case 'family':  buildFamilyChart(); break;
+    case 'mape':    buildMapeRanking(); break;
+  }
+}
+
+/* ── 1. Bar chart ────────────────────────────────────────────────────────── */
+function buildBarChart() {
+  const rows = DATA.filter(r => r.blockchain===curProto && r.target===curMetric);
+  const algs = ALG_ORDER.filter(a => rows.some(r => r.algorithm===a));
   Plotly.newPlot('chart-bar', [{
-    type:'bar', x:xLbls, y:vals,
-    error_y:{ type:'data', array:stds, visible:true, color:'#6b7280', thickness:1.5 },
-    marker:{ color:colors },
+    type:'bar',
+    x: algs.map(a => ALG_LABEL[a]),
+    y: algs.map(a => { const r=rows.find(x=>x.algorithm===a); return r ? +r.r2_mean : 0; }),
+    error_y:{ type:'data', array: algs.map(a => { const r=rows.find(x=>x.algorithm===a); return r ? +r.r2_std : 0; }), visible:true, color:'#6b7280', thickness:1.5 },
+    marker:{ color: algs.map(a => ALG_COLORS[a] || FAMILY_COLOR[ALG_FAMILY[a]]) },
     hovertemplate:'<b>%{x}</b><br>R² = %{y:.4f} ± %{error_y.array:.4f}<extra></extra>'
   }], {
-    margin:{ l:50, r:20, t:16, b:100 },
-    height:380,
-    xaxis:{ tickfont:{size:10}, tickangle:-35, fixedrange:true },
-    yaxis:{ title:'R²', range:[0,1.08], tickfont:{size:11}, fixedrange:true, gridcolor:'#f1f5f9' },
-    font:{ family:'Inter, sans-serif', size:11 },
-    paper_bgcolor:'white', plot_bgcolor:'white'
-  }, { responsive:true, displayModeBar:false });
+    margin:{l:50,r:20,t:16,b:100}, height:380,
+    xaxis:{tickfont:{size:10},tickangle:-35,fixedrange:true},
+    yaxis:{title:'R²',range:[0,1.08],tickfont:{size:11},fixedrange:true,gridcolor:'#f1f5f9'},
+    font:{family:'Inter, sans-serif',size:11}, paper_bgcolor:'white', plot_bgcolor:'white'
+  }, {responsive:true, displayModeBar:false});
+}
+
+/* ── 2. Scatter R² × MAPE ────────────────────────────────────────────────── */
+function buildScatter() {
+  const metrics = curProto==='Bitcoin' ? BTC_METRICS : ETH_METRICS;
+  const traces  = metrics.map(m => {
+    const rows = DATA.filter(r => r.blockchain===curProto && r.target===m);
+    return {
+      type:'scatter', mode:'markers+text', name:m,
+      x: rows.map(r => +r.mape_mean),
+      y: rows.map(r => +r.r2_mean),
+      text: rows.map(r => ALG_LABEL[r.algorithm]||r.algorithm),
+      textposition:'top center', textfont:{size:9},
+      marker:{ size:11, color:METRIC_COLOR[m], opacity:.8, line:{width:1.5,color:'white'} },
+      hovertemplate:'<b>%{text}</b><br>Métrica: '+m+'<br>R² = %{y:.4f}<br>MAPE = %{x:.2f}%<extra></extra>'
+    };
+  });
+  Plotly.newPlot('chart-bar', traces, {
+    margin:{l:60,r:30,t:30,b:60}, height:460,
+    xaxis:{title:'MAPE (%)',fixedrange:true,tickfont:{size:11},gridcolor:'#f1f5f9',zeroline:false},
+    yaxis:{title:'R²',range:[-0.1,1.12],fixedrange:true,tickfont:{size:11},gridcolor:'#f1f5f9'},
+    legend:{orientation:'h',y:-0.18,font:{size:11}},
+    font:{family:'Inter, sans-serif',size:11}, paper_bgcolor:'white', plot_bgcolor:'white',
+    shapes:[{type:'rect',xref:'paper',yref:'paper',x0:0,y0:.72,x1:.22,y1:1,fillcolor:'rgba(5,150,105,.06)',line:{width:0}}],
+    annotations:[{xref:'paper',yref:'paper',x:.01,y:.99,xanchor:'left',yanchor:'top',text:'← ideal',font:{size:10,color:'#059669'},showarrow:false}]
+  }, {responsive:true, displayModeBar:false});
+}
+
+/* ── 3. Radar ────────────────────────────────────────────────────────────── */
+function buildRadar() {
+  const metrics = curProto==='Bitcoin' ? BTC_METRICS : ETH_METRICS;
+  let traces;
+
+  if (curRadarMode === 'family') {
+    const families = ['Ensemble','Neural','Kernel','Instância','Linear'];
+    traces = families.map(fam => {
+      const algs = FAMILY_ALGS[fam];
+      const r = metrics.map(m => avg(algs.map(a => { const d=get(curProto,m,a); return d ? +d.r2_mean : 0; })));
+      return {
+        type:'scatterpolar', name:fam, fill:'toself', opacity:.2,
+        r:[...r,r[0]], theta:[...metrics,metrics[0]],
+        line:{color:FAMILY_COLOR[fam],width:2.5},
+        marker:{color:FAMILY_COLOR[fam],size:6},
+        hovertemplate:'<b>%{fullData.name}</b><br>%{theta}: R² = %{r:.4f}<extra></extra>'
+      };
+    });
+  } else {
+    const algs = ALG_ORDER.filter(a => selAlgs.has(a));
+    traces = algs.map(a => {
+      const r = metrics.map(m => { const d=get(curProto,m,a); return d ? +d.r2_mean : 0; });
+      return {
+        type:'scatterpolar', name:ALG_LABEL[a], fill:'toself', opacity:.15,
+        r:[...r,r[0]], theta:[...metrics,metrics[0]],
+        line:{color:ALG_COLORS[a],width:2.5},
+        marker:{color:ALG_COLORS[a],size:6},
+        hovertemplate:'<b>%{fullData.name}</b><br>%{theta}: R² = %{r:.4f}<extra></extra>'
+      };
+    });
+    if (!traces.length) traces = [{type:'scatterpolar',r:[0],theta:['—'],name:'Nenhum selecionado'}];
+  }
+
+  Plotly.newPlot('chart-bar', traces, {
+    polar:{
+      radialaxis:{visible:true,range:[0,1],tickfont:{size:10},gridcolor:'#e5e7eb',tickvals:[.25,.5,.75,1]},
+      angularaxis:{tickfont:{size:12}}
+    },
+    margin:{l:50,r:50,t:30,b:60}, height:460,
+    legend:{orientation:'h',y:-0.12,font:{size:11}},
+    font:{family:'Inter, sans-serif',size:11}, paper_bgcolor:'white'
+  }, {responsive:true, displayModeBar:false});
+}
+
+/* ── 4. BTC × ETH ────────────────────────────────────────────────────────── */
+function buildCompare() {
+  const metric = SHARED_METRICS.includes(curMetric) ? curMetric : 'Total Blocos';
+  const algs   = ALG_ORDER.filter(a => DATA.some(r => r.algorithm===a));
+  Plotly.newPlot('chart-bar', [
+    {
+      type:'bar', name:'₿ Bitcoin', x:algs.map(a=>ALG_LABEL[a]),
+      y: algs.map(a => { const r=get('Bitcoin', metric,a); return r ? +r.r2_mean : 0; }),
+      marker:{color:'#f59e0b'},
+      hovertemplate:'<b>%{x}</b><br>Bitcoin · '+metric+'<br>R² = %{y:.4f}<extra></extra>'
+    },
+    {
+      type:'bar', name:'Ξ Ethereum', x:algs.map(a=>ALG_LABEL[a]),
+      y: algs.map(a => { const r=get('Ethereum',metric,a); return r ? +r.r2_mean : 0; }),
+      marker:{color:'#6366f1'},
+      hovertemplate:'<b>%{x}</b><br>Ethereum · '+metric+'<br>R² = %{y:.4f}<extra></extra>'
+    }
+  ], {
+    barmode:'group',
+    margin:{l:50,r:20,t:40,b:100}, height:420,
+    xaxis:{tickfont:{size:10},tickangle:-35,fixedrange:true},
+    yaxis:{title:'R²',range:[0,1.08],fixedrange:true,tickfont:{size:11},gridcolor:'#f1f5f9'},
+    legend:{orientation:'h',y:1.12,font:{size:12}},
+    title:{text:'Métrica selecionada: '+metric,font:{size:12,color:'#6b7280'},x:.5},
+    font:{family:'Inter, sans-serif',size:11}, paper_bgcolor:'white', plot_bgcolor:'white'
+  }, {responsive:true, displayModeBar:false});
+}
+
+/* ── 5. Por Família ──────────────────────────────────────────────────────── */
+function buildFamilyChart() {
+  const metrics    = curProto==='Bitcoin' ? BTC_METRICS : ETH_METRICS;
+  const useMetrics = curProto==='Bitcoin' ? metrics.filter(m=>m!=='Stale Rate') : metrics;
+  const families   = ['Ensemble','Neural','Kernel','Instância','Linear'];
+  const traces = families.map(fam => ({
+    type:'bar', name:fam, x:useMetrics,
+    y: useMetrics.map(m => avg(FAMILY_ALGS[fam].map(a => { const d=get(curProto,m,a); return d ? +d.r2_mean : 0; }))),
+    marker:{color:FAMILY_COLOR[fam]},
+    hovertemplate:'<b>%{x}</b><br>'+fam+'<br>R² médio = %{y:.4f}<extra></extra>'
+  }));
+  Plotly.newPlot('chart-bar', traces, {
+    barmode:'group',
+    margin:{l:50,r:20,t:20,b:80}, height:400,
+    xaxis:{tickfont:{size:11},fixedrange:true},
+    yaxis:{title:'R² médio',range:[0,1.08],fixedrange:true,tickfont:{size:11},gridcolor:'#f1f5f9'},
+    legend:{orientation:'h',y:1.1,font:{size:12}},
+    font:{family:'Inter, sans-serif',size:11}, paper_bgcolor:'white', plot_bgcolor:'white'
+  }, {responsive:true, displayModeBar:false});
+}
+
+/* ── 6. Ranking MAPE ─────────────────────────────────────────────────────── */
+function buildMapeRanking() {
+  const rows = DATA.filter(r => r.blockchain===curProto && r.target===curMetric);
+  const algs = ALG_ORDER.filter(a => rows.some(r => r.algorithm===a));
+  const sorted = [...algs].sort((a,b) => {
+    const ra=rows.find(x=>x.algorithm===a), rb=rows.find(x=>x.algorithm===b);
+    return (ra?+ra.mape_mean:999) - (rb?+rb.mape_mean:999);
+  });
+  Plotly.newPlot('chart-bar', [{
+    type:'bar', orientation:'h',
+    y: sorted.map(a => ALG_LABEL[a]),
+    x: sorted.map(a => { const r=rows.find(x=>x.algorithm===a); return r ? +r.mape_mean : 0; }),
+    marker:{ color: sorted.map(a => ALG_COLORS[a] || FAMILY_COLOR[ALG_FAMILY[a]]) },
+    hovertemplate:'<b>%{y}</b><br>MAPE = %{x:.2f}%<extra></extra>'
+  }], {
+    margin:{l:130,r:40,t:16,b:50}, height:380,
+    xaxis:{title:'MAPE (%)',fixedrange:true,tickfont:{size:11},gridcolor:'#f1f5f9'},
+    yaxis:{tickfont:{size:11},fixedrange:true,autorange:'reversed'},
+    font:{family:'Inter, sans-serif',size:11}, paper_bgcolor:'white', plot_bgcolor:'white'
+  }, {responsive:true, displayModeBar:false});
 }
 
 /* ── Switchers ───────────────────────────────────────────────────────────── */
 function setProto(proto) {
-  curProto  = proto;
-  curMetric = (proto==='Bitcoin' ? BTC_METRICS : ETH_METRICS)[0];
+  curProto = proto;
+  if (curChartType !== 'compare') curMetric = (proto==='Bitcoin' ? BTC_METRICS : ETH_METRICS)[0];
   document.getElementById('ptab-btc').classList.toggle('active', proto==='Bitcoin');
   document.getElementById('ptab-eth').classList.toggle('active', proto==='Ethereum');
-  buildMetricPills();
-  buildBarChart();
+  updateControls();
+  buildChart();
 }
 
 function setMetric(metric) {
   curMetric = metric;
-  document.querySelectorAll('.mpill').forEach(b => {
+  document.querySelectorAll('#metric-pills .sel-pill').forEach(b => {
     b.classList.toggle('active', b.textContent.trim()===metric);
   });
-  buildBarChart();
+  buildChart();
+}
+
+function setChartType(type) {
+  curChartType = type;
+  document.querySelectorAll('.ctype-pill').forEach(b => b.classList.toggle('active', b.dataset.type===type));
+  updateControls();
+  buildChart();
+}
+
+function setRadarMode(mode) {
+  curRadarMode = mode;
+  document.getElementById('radar-fam-btn').classList.toggle('active', mode==='family');
+  document.getElementById('radar-alg-btn').classList.toggle('active', mode==='alg');
+  updateControls();
+  buildRadar();
+}
+
+function toggleAlg(alg) {
+  if (selAlgs.has(alg)) { if (selAlgs.size>1) selAlgs.delete(alg); }
+  else selAlgs.add(alg);
+  buildAlgPills();
+  buildRadar();
 }
 </script>
 </body>
