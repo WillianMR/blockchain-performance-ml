@@ -1,5 +1,5 @@
 """
-run_pipeline_final.py  —  ML pipeline for the BlockSim dissertation (v2.4)
+run_pipeline_final.py  —  ML pipeline for the BlockSim dissertation (v2.5)
 ---------------------------------------------------------------------------
 Bitcoin and Ethereum are always trained and evaluated separately.
 
@@ -84,6 +84,7 @@ LOCK_FILE   = OUT / ".lock"
 plt.rcParams.update({"font.size":10,"axes.titlesize":11,"figure.dpi":150,
                      "savefig.bbox":"tight","figure.facecolor":"white"})
 
+# All models sensitive to feature scale, plus LinearRegression for coefficient comparability
 NEEDS_SCALER = {"SVR","MLP","KNN","Ridge","ElasticNet","LinearRegression"}
 ALGO_NAMES = ["LinearRegression","Ridge","ElasticNet","KNN","SVR",
               "RandomForest","ExtraTrees","XGBoost","LightGBM","CatBoost","MLP"]
@@ -142,9 +143,15 @@ def compute_metrics(y_true, y_pred):
     r2   = r2_score(y_true, y_pred)
     rmse = float(np.sqrt(mean_squared_error(y_true, y_pred)))
     mae  = float(mean_absolute_error(y_true, y_pred))
-    mask = np.abs(y_true) > 1e-9
-    mape = float(mean_absolute_percentage_error(y_true[mask], y_pred[mask])*100) \
-           if mask.sum() > 5 else np.nan
+    # MAPE is undefined / misleading when >50% of true values are zero (zero-inflated targets
+    # such as Stale Rate and Uncle Rate). Return NaN in those cases.
+    zero_frac = float((np.abs(y_true) < 1e-9).sum() / len(y_true))
+    if zero_frac > 0.5:
+        mape = np.nan
+    else:
+        mask = np.abs(y_true) > 1e-9
+        mape = float(mean_absolute_percentage_error(y_true[mask], y_pred[mask]) * 100) \
+               if mask.sum() > 5 else np.nan
     return r2, rmse, mae, mape
 
 def already_done(blockchain, target_name, algo_name):
@@ -311,6 +318,17 @@ def run_one(task):
     return row
 
 # -- SHAP -----------------------------------------------------------------------
+_PT_NAMES = {
+    "No. of Node":                      "Número de nós",
+    "Total No of Transactions Per Sec": "Taxa de Tx (tx/s)",
+    "Max Block Size":                   "Tam. máx. do bloco (MB)",
+    "Max Tx Size":                      "Tam. máx. da Tx (MB)",
+    "Block Interval":                   "Intervalo de bloco (s)",
+    "Simulation Time":                  "Tempo de simulação (s)",
+    "Gas Limit":                        "Gas limit",
+    "Block Propagation Delay (s)":      "Atraso de propagação (s)",
+}
+
 def run_shap(blockchain, target_name, algo_name, X, y, feat_cols):
     if not HAS_SHAP: return
     try:
@@ -326,13 +344,20 @@ def run_shap(blockchain, target_name, algo_name, X, y, feat_cols):
             explainer = shap.TreeExplainer(m)
             sv = explainer.shap_values(X_te[:500])
         else:
-            explainer = shap.KernelExplainer(m.predict, shap.sample(X_te, 50))
+            explainer = shap.KernelExplainer(m.predict, shap.sample(X_tr, 50))
             sv = explainer.shap_values(X_te[:100])
 
-        fig, _ = plt.subplots(figsize=(8,4))
-        shap.summary_plot(sv, X_te[:len(sv)], feature_names=feat_cols,
-                          plot_type="bar", show=False)
-        plt.gca().set_xlabel("Mean |SHAP value|")
+        # Importância relativa: normaliza mean(|SHAP|) pela soma → eixo 0–1 igual em todos os gráficos
+        mean_abs = np.abs(sv).mean(axis=0)
+        rel_imp  = mean_abs / mean_abs.sum()
+        sorted_idx = np.argsort(rel_imp)
+        pt_labels  = [_PT_NAMES.get(feat_cols[i], feat_cols[i]) for i in sorted_idx]
+
+        fig, ax = plt.subplots(figsize=(8, 4))
+        ax.barh(pt_labels, rel_imp[sorted_idx], color="#1f77b4")
+        ax.set_xlabel("Importância relativa (proporção do |SHAP| total)")
+        ax.set_xlim(0, 1.0)
+        ax.spines[["top", "right"]].set_visible(False)
         plt.tight_layout()
         fname = OUT / f"shap_{blockchain.lower()}_{target_name.replace('/','_').replace(' ','_')}.png"
         plt.savefig(fname, bbox_inches="tight", dpi=150); plt.close()
@@ -372,8 +397,10 @@ def main():
             y = sub[target_col].values.astype(float)
 
             for algo in ALGO_NAMES:
+                # SVR and MLP on Ethereum use 10 trials due to higher computational cost
+                trials = 10 if (label == "Ethereum" and algo in {"SVR", "MLP"}) else N_TRIALS
                 all_tasks.append((label, target_name, algo, X, y, feat_cols,
-                                  not args.no_hpo, N_TRIALS))
+                                  not args.no_hpo, trials))
 
     # Skip already-completed tasks
     pending = [t for t in all_tasks if not already_done(t[0],t[1],t[2])]
@@ -500,7 +527,7 @@ def main():
     # -- LaTeX table -----------------------------------------------------------
     tex = [
         r"\begin{quadro}[htbp]", r"\centering",
-        r"\caption{Melhor algoritmo por m\'etrica-alvo --- resultados finais v2.4 (5-fold CV).}",
+        r"\caption{Melhor algoritmo por m\'etrica-alvo --- resultados finais v2.5 (5-fold CV).}",
         r"\label{tab:model_ranking_final}",
         r"\begin{tabularx}{\textwidth}{|l|X|l|r|r|r|r|}",
         r"\hline",
@@ -511,9 +538,10 @@ def main():
     prev_bc = None
     for _, row in best_df.iterrows():
         bc = row["blockchain"] if row["blockchain"] != prev_bc else ""; prev_bc = row["blockchain"]
+        mape_str = f"{row['mape_mean']:.1f}" if pd.notna(row["mape_mean"]) else r"n/a"
         tex.append(f"{bc} & {row['target']} & {row['algorithm']} & "
                    f"{row['r2_mean']:.4f} & {row['r2_std']:.4f} & "
-                   f"{row['rmse_mean']:.4f} & {row['mape_mean']:.1f} \\\\")
+                   f"{row['rmse_mean']:.4f} & {mape_str} \\\\")
         tex.append(r"\hline")
     tex += [r"\end{tabularx}", r"\fonte{Elaborado pelo autor.}", r"\end{quadro}"]
     (OUT/"tab_ml_best_final.tex").write_text("\n".join(tex), encoding="utf-8")

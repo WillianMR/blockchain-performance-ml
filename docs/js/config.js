@@ -44,11 +44,11 @@ const SHARED_METRICS = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale
 
 const CHART_CAPS = {
   bar:     'R² médio (5-fold CV) por algoritmo. Barras de erro = ±1 DP entre folds.',
-  scatter: 'Cada ponto = um algoritmo em uma métrica. Ideal: canto superior esquerdo (R² alto, MAPE baixo).',
+  scatter: 'Cada ponto = um algoritmo em uma métrica. Ideal: canto superior esquerdo (R² alto, MAPE baixo). Métricas com distribuição zero-inflacionada (Stale Rate e Uncle Rate) omitidas do eixo MAPE por indefinição do indicador.',
   radar:   'Perfil de desempenho por família ou algoritmos individuais. Maior área = melhor cobertura.',
   compare: 'Comparativo direto Bitcoin × Ethereum para a mesma métrica e todos os algoritmos.',
-  family:  'R² médio por família de algoritmos em cada métrica. Bitcoin Stale Rate excluído (caso patológico).',
-  mape:    'Ranking por MAPE (%) — menor é melhor. Mostra o erro percentual absoluto médio por algoritmo.'
+  family:  'R² médio por família de algoritmos em cada métrica. Stale Rate (BTC e ETH) e Uncle Rate (ETH) excluídos — MAPE não aplicável a distribuições zero-inflacionadas.',
+  mape:    'Ranking por MAPE (%) — menor é melhor. Stale Rate (BTC/ETH) e Uncle Rate (ETH) excluídos: MAPE é indefinido ou instável quando a maioria dos valores verdadeiros é zero.'
 };
 
 const BEST = {
