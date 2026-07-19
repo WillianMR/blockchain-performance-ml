@@ -517,7 +517,8 @@ def main():
         fig, ax = plt.subplots(figsize=(max(8, len(pivot.columns)*1.5), 5))
         sns.heatmap(pivot, annot=True, fmt=".3f", cmap="RdYlGn",
                     vmin=0, vmax=1, linewidths=0.5, ax=ax)
-        ax.set_title(f"{bc} — Mean R² (5-fold CV), {len(sub)//len(ALGO_NAMES):,} scenarios")
+        n_targets = len(pivot.columns)
+    ax.set_title(f"{bc} — R² médio (validação cruzada, k=5), {n_targets} métricas-alvo")
         ax.set_xlabel(""); ax.set_ylabel("")
         plt.tight_layout()
         fname = OUT / f"heatmap_r2_{bc.lower()}_final.png"
