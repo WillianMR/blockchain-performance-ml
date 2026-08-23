@@ -272,27 +272,33 @@ def run_one(task):
                 "target": target_name, "algorithm": algo_name}
 
     t0 = time.time()
-    kf = KFold(n_splits=N_SPLITS, shuffle=True, random_state=SEED)
 
-    # HPO on 70% of the data
+    # Dividir em conjunto de HPO (70%) e holdout de avaliação (30%).
+    # O holdout NÃO é visto durante a busca de hiperparâmetros, eliminando
+    # o viés de seleção descrito em Cawley & Talbot (2010).
+    X_h, X_holdout, y_h, y_holdout = train_test_split(
+        X, y, test_size=0.3, random_state=SEED
+    )
+
+    # HPO: busca bayesiana (Optuna/TPE) com k=3 CV no subconjunto de 70%
     best_params = {}
     if do_hpo and algo_name != "LinearRegression":
-        X_h, _, y_h, _ = train_test_split(X, y, test_size=0.3, random_state=SEED)
         try:
             best_params = hpo(algo_name, X_h, y_h, n_trials)
         except Exception as e:
             best_params = {}
 
-    # 5-fold CV
+    # Avaliação final: k=5 CV exclusivamente nos 30% de holdout
+    kf_holdout = KFold(n_splits=N_SPLITS, shuffle=True, random_state=SEED)
     r2s, rmses, maes, mapes, fold_r2s = [], [], [], [], []
-    for tr_i, te_i in kf.split(X):
+    for tr_i, te_i in kf_holdout.split(X_holdout):
         m = build_model(algo_name, best_params)
         if m is None: return None
         pipe = wrap(algo_name, m)
         try:
-            pipe.fit(X[tr_i], y[tr_i])
-            yp = pipe.predict(X[te_i])
-            r2, rmse, mae, mape = compute_metrics(y[te_i], yp)
+            pipe.fit(X_holdout[tr_i], y_holdout[tr_i])
+            yp = pipe.predict(X_holdout[te_i])
+            r2, rmse, mae, mape = compute_metrics(y_holdout[te_i], yp)
             r2s.append(r2); rmses.append(rmse)
             maes.append(mae); mapes.append(mape)
             fold_r2s.append(r2)
@@ -310,7 +316,8 @@ def run_one(task):
         "rmse_mean":  round(float(np.mean(rmses)),4),
         "mae_mean":   round(float(np.mean(maes)),4),
         "mape_mean":  round(float(np.nanmean(mapes)),2),
-        "n_samples":  len(y),
+        "n_samples":  len(y),          # total
+        "n_holdout":  len(y_holdout),  # tamanho efetivo da avaliação (30%)
         "best_params": json.dumps(best_params),
         "elapsed_s":  round(elapsed,1),
     }
