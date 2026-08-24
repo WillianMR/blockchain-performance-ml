@@ -521,15 +521,17 @@ def main():
                                 values="r2_mean", aggfunc="max")
         ordered = [a for a in ALGO_NAMES if a in pivot.index]
         pivot = pivot.reindex(ordered)
-        fig, ax = plt.subplots(figsize=(max(8, len(pivot.columns)*1.5), 5))
+        n_rows = len(pivot.index)
+        n_cols = len(pivot.columns)
+        # Tamanho proporcional ao número de métricas e algoritmos (evita heatmap achatado)
+        fig, ax = plt.subplots(figsize=(n_cols * 1.6 + 2, n_rows * 0.85 + 2))
         sns.heatmap(pivot, annot=True, fmt=".3f", cmap="RdYlGn",
                     vmin=0, vmax=1, linewidths=0.5, ax=ax)
-        n_targets = len(pivot.columns)
-    ax.set_title(f"{bc} — R² médio (validação cruzada, k=5), {n_targets} métricas-alvo")
+        ax.set_title(f"{bc} — R² médio (holdout 30%, k=5), {n_cols} métricas-alvo")
         ax.set_xlabel(""); ax.set_ylabel("")
         plt.tight_layout()
         fname = OUT / f"heatmap_r2_{bc.lower()}_final.png"
-        plt.savefig(fname); plt.close()
+        plt.savefig(fname, dpi=150); plt.close()
         print(f"  Heatmap: {fname.name}")
 
     # -- LaTeX table -----------------------------------------------------------

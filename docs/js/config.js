@@ -4,8 +4,8 @@ const CSV_URL = 'https://raw.githubusercontent.com/WillianMR/blockchain-performa
 const ALG_ORDER = ['ExtraTrees','RandomForest','LightGBM','CatBoost','XGBoost','MLP','SVR','KNN','ElasticNet','Ridge','LinearRegression'];
 
 const ALG_LABEL = {
-  LinearRegression:'Linear Regression', Ridge:'Ridge', ElasticNet:'ElasticNet',
-  KNN:'KNN', SVR:'SVR', RandomForest:'Random Forest', ExtraTrees:'Extra Trees',
+  LinearRegression:'Regressão Linear', Ridge:'Ridge', ElasticNet:'ElasticNet',
+  KNN:'KNN', SVR:'SVR', RandomForest:'Floresta Aleatória', ExtraTrees:'Floresta Extremamente Aleatória',
   XGBoost:'XGBoost', LightGBM:'LightGBM', CatBoost:'CatBoost', MLP:'MLP'
 };
 
@@ -43,7 +43,7 @@ const ETH_METRICS    = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale
 const SHARED_METRICS = ['Total Blocos','Throughput','Total Tx','Tx/Bloco','Stale Rate'];
 
 const CHART_CAPS = {
-  bar:     'R² médio (5-fold CV) por algoritmo. Barras de erro = ±1 DP entre folds.',
+  bar:     'R² médio (holdout 30%, k=5 CV) por algoritmo. Barras de erro = ±1 DP entre folds do holdout.',
   scatter: 'Cada ponto = um algoritmo em uma métrica. Ideal: canto superior esquerdo (R² alto, MAPE baixo). Métricas com distribuição zero-inflacionada (Stale Rate e Uncle Rate) omitidas do eixo MAPE por indefinição do indicador.',
   radar:   'Perfil de desempenho por família ou algoritmos individuais. Maior área = melhor cobertura.',
   compare: 'Comparativo direto Bitcoin × Ethereum para a mesma métrica e todos os algoritmos.',
@@ -53,18 +53,18 @@ const CHART_CAPS = {
 
 const BEST = {
   Bitcoin: {
-    'Tx/Bloco':     { alg:'Extra Trees',  r2:'1,0000', cls:'r2-perfect' },
-    'Total Blocos': { alg:'Extra Trees',  r2:'0,9851', cls:'r2-high' },
-    'Throughput':   { alg:'LightGBM',     r2:'0,9716', cls:'r2-high' },
-    'Total Tx':     { alg:'CatBoost',     r2:'0,9795', cls:'r2-high' },
-    'Stale Rate':   { alg:'XGBoost',      r2:'0,1072', cls:'r2-low' }
+    'Tx/Bloco':     { alg:'Floresta Extremamente Aleatória', r2:'1,0000', cls:'r2-perfect' },
+    'Total Blocos': { alg:'Floresta Extremamente Aleatória', r2:'0,9851', cls:'r2-high' },
+    'Throughput':   { alg:'Floresta Aleatória',              r2:'0,9691', cls:'r2-high' },
+    'Total Tx':     { alg:'CatBoost',                        r2:'0,9730', cls:'r2-high' },
+    'Stale Rate':   { alg:'CatBoost',                        r2:'0,1067', cls:'r2-low' }
   },
   Ethereum: {
-    'Total Blocos': { alg:'CatBoost',     r2:'0,9996', cls:'r2-perfect' },
-    'Throughput':   { alg:'CatBoost',     r2:'0,9962', cls:'r2-perfect' },
-    'Total Tx':     { alg:'CatBoost',     r2:'0,9980', cls:'r2-perfect' },
-    'Tx/Bloco':     { alg:'LightGBM',     r2:'0,9931', cls:'r2-perfect' },
-    'Stale Rate':   { alg:'CatBoost',     r2:'0,9784', cls:'r2-high' },
-    'Uncle Rate':   { alg:'CatBoost',     r2:'0,9789', cls:'r2-high' }
+    'Total Blocos': { alg:'CatBoost',           r2:'0,9996', cls:'r2-perfect' },
+    'Throughput':   { alg:'CatBoost',           r2:'0,9958', cls:'r2-perfect' },
+    'Total Tx':     { alg:'CatBoost',           r2:'0,9972', cls:'r2-perfect' },
+    'Tx/Bloco':     { alg:'Floresta Aleatória', r2:'0,9932', cls:'r2-perfect' },
+    'Stale Rate':   { alg:'CatBoost',           r2:'0,9777', cls:'r2-high' },
+    'Uncle Rate':   { alg:'CatBoost',           r2:'0,9782', cls:'r2-high' }
   }
 };
